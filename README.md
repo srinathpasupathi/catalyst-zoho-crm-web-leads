@@ -127,7 +127,7 @@ The quickest way is to open the folder in a coding agent and paste the prompt fr
 
 4. **Check the fields** in `functions/crm_worker/mapping.js`. For the campaign, create fields in the Leads module, write their API names there and take away the `//`.
 
-5. **Deploy.**
+5. **Deploy.** The project ID is in the [General settings](https://docs.catalyst.zoho.com/en/getting-started/set-up-a-catalyst-project/general-settings/) of your project, and the org ID is part of the [console URL](https://docs.catalyst.zoho.com/en/getting-started/catalyst-organizations/).
 
    ```bash
    npm run setup

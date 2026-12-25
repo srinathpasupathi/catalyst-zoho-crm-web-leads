@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leads on the way to CRM</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { font: 16px/1.5 system-ui, sans-serif; max-width: 52rem; margin: 2rem auto; padding: 0 1rem; }
+  input, button { font: inherit; padding: .4rem .7rem; }
+  input { box-sizing: border-box; max-width: 100%; }
+  ul { list-style: none; padding: 0; }
+  li { border: 1px solid GrayText; border-radius: 8px; padding: .75rem 1rem; margin: .75rem 0; overflow-wrap: anywhere; }
+  li p { margin: .2rem 0; }
+  .reason { font-family: ui-monospace, monospace; font-size: .9rem; }
+</style>
+</head>
+<body>
+<h1>Leads on the way to CRM</h1>
+<form id="open">
+  <label>Admin key <input id="key" type="password" autocomplete="off" required></label>
+  <button>Show</button>
+</form>
+<p id="status" role="status"></p>
+<div id="lists"></div>
+<script nonce="NONCE">
+  const $ = (id) => document.getElementById(id);
+  const base = location.pathname.replace(/\/+$/, ''); // ends with /admin, with or without a slash behind it
+  const call = async (path, method = 'GET') => {
+    // The key stays in this field. It is not saved in the browser.
+    const res = await fetch(path, { method, headers: { 'x-api-key': $('key').value } });
+    const body = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(body.message || `The server answered ${res.status}`);
+    return body;
+  };
+  // textContent only: visitors wrote these texts.
+  const add = (parent, tag, text = '', className = '') => {
+    const el = parent.appendChild(document.createElement(tag));
+    el.textContent = text;
+    el.className = className;
+    return el;
+  };
+  const time = (ms) => new Date(ms).toLocaleString();
+
+  function show(title, { leads, more }) {
+    add($('lists'), 'h2', `${title} (${leads.length}${more ? ', and more' : ''})`);
+    const list = add($('lists'), 'ul');
+    for (const lead of leads) {
+      const item = add(list, 'li');
+      add(item, 'strong', lead.name);
+      add(item, 'p', [lead.email, lead.phone].filter(Boolean).join(', '));
+      add(item, 'p', `Received ${time(lead.received_at)}. Attempts: ${lead.attempts}.`);
+      if (lead.reason !== 'none') add(item, 'p', lead.reason, 'reason');
+      if (lead.crm_record) add(item, 'p', `In CRM as ${lead.crm_record}. The note is missing.`);
+      const button = add(item, 'button', 'Try again');
+      button.onclick = async () => {
+        button.disabled = true;
+        try {
+          await call(`${base}/leads/${lead.id}/retry`, 'POST');
+          button.textContent = 'In the next run';
+        } catch (err) {
+          button.disabled = false;
+          $('status').textContent = err.message;
+        }
+      };
+    }
+  }
+
+  $('open').onsubmit = async (event) => {
+    event.preventDefault();
+    $('status').textContent = 'Loading';
+    try {
+      const { waiting, failed } = await call(`${base}/leads`);
+      $('lists').replaceChildren();
+      show('Failed', failed);
+      show('Waiting', waiting);
+      $('status').textContent = '';
+    } catch (err) {
+      $('status').textContent = err.message;
+    }
+  };
+</script>
+</body>
+</html>

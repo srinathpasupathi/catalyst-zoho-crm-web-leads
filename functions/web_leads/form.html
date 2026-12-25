@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact us</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { font: 16px/1.5 system-ui, sans-serif; max-width: 32rem; margin: 2rem auto; padding: 0 1rem; }
+  label { display: block; margin: 1rem 0 0; }
+  input, textarea { display: block; box-sizing: border-box; width: 100%; padding: .5rem; font: inherit; border: 1px solid GrayText; border-radius: 6px; }
+  button { margin-top: 1.25rem; padding: .6rem 1.2rem; font: inherit; }
+  .extra { position: absolute; left: -9999px; }
+</style>
+</head>
+<body>
+<h1>Contact us</h1>
+<!-- To use this form on your own site, copy it with the script below and add the full address:
+     action="https://YOUR_FUNCTION_URL/leads". Without action, the form goes to the address of this page. -->
+<form method="post">
+  <label>First name <input name="first_name" maxlength="40" autocomplete="given-name"></label>
+  <label>Last name <input name="last_name" maxlength="80" autocomplete="family-name" required></label>
+  <label>Email <input name="email" type="email" maxlength="100" autocomplete="email"></label>
+  <label>Phone, with country code <input name="phone" type="tel" maxlength="30" autocomplete="tel" placeholder="+1 202 555 0123"></label>
+  <label>Company <input name="company" maxlength="100" autocomplete="organization"></label>
+  <label>Country, two letters <input name="country" maxlength="2" pattern="[A-Za-z]{2}" autocomplete="country" placeholder="US"></label>
+  <label>Message <textarea name="message" rows="5" maxlength="2000"></textarea></label>
+  <p>Please give an email address or a phone number.</p>
+  <!-- A trap for bots. People do not see it. -->
+  <div class="extra" aria-hidden="true"><label>Leave this empty <input name="website" tabindex="-1" autocomplete="off"></label></div>
+  <button>Send</button>
+</form>
+<script nonce="NONCE">
+  // Takes the campaign from the address of the page, as in ?utm_source=newsletter&utm_campaign=spring.
+  const form = document.querySelector('form');
+  const query = new URLSearchParams(location.search);
+  for (const name of ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content']) {
+    if (!query.get(name)) continue;
+    const field = document.createElement('input');
+    field.type = 'hidden';
+    field.name = name;
+    field.value = query.get(name).slice(0, 100);
+    form.append(field);
+  }
+</script>
+</body>
+</html>

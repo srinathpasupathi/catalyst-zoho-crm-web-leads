@@ -1,0 +1,10 @@
+{
+  "name": "catalyst-zoho-crm-web-leads",
+  "private": true,
+  "license": "MIT",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "setup": "npm ci --prefix functions/web_leads && npm ci --prefix functions/crm_worker",
+    "test": "node --test test/*.test.js"
+  }
+}

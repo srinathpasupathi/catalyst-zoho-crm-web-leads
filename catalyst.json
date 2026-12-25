@@ -1,0 +1,7 @@
+{
+  "functions": {
+    "source": "functions",
+    "targets": ["web_leads", "crm_worker"],
+    "ignore": []
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "deployment": {
+    "name": "crm_worker",
+    "stack": "node24",
+    "type": "job",
+    "env_variables": {
+      "CRM_API_URL": "https://www.zohoapis.com",
+      "CRM_CONNECTION": "replace-me",
+      "CRM_OWNERS": "",
+      "CRM_OWNERS_BY_COUNTRY": ""
+    }
+  },
+  "execution": { "main": "index.js" }
+}

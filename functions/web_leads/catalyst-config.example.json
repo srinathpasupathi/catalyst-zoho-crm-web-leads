@@ -1,0 +1,12 @@
+{
+  "deployment": {
+    "name": "web_leads",
+    "stack": "node24",
+    "type": "advancedio",
+    "env_variables": {
+      "ALLOWED_ORIGINS": "https://www.example.com",
+      "LEADS_ADMIN_KEY": "replace-me"
+    }
+  },
+  "execution": { "main": "index.js" }
+}
